@@ -1,0 +1,62 @@
+using UnityEngine;
+
+public class EnemyBehaviour : MonoBehaviour, IDamageable
+{
+    public float speed = 5f;
+    [SerializeField] private Transform plTarget;
+    private SpriteRenderer spriteObj;
+    private HealthComponent health;
+    //Enemy should move towards player constantly and rotate to face them
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        spriteObj = GetComponentInChildren<SpriteRenderer>(); //Retrieves Sprite Renderer found in sprite child of enemy
+        health = GetComponent<HealthComponent>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (plTarget != null)
+        {
+            Chase(plTarget); //Chase Player
+            LookAtPlayer(plTarget); //Look at Player
+        }
+    }
+
+    private void Chase(Transform target)
+    {
+        float correctedSpeed = speed * Time.deltaTime;
+        transform.position = Vector3.MoveTowards(transform.position, target.position, correctedSpeed);
+    }
+
+    private void LookAtPlayer(Transform target)
+    {
+        Vector3 rotOffset = target.position - transform.position;
+        float rot_z = Mathf.Atan2(rotOffset.y, rotOffset.x) * Mathf.Rad2Deg;
+        spriteObj.transform.rotation = Quaternion.Euler(0, 0, rot_z);
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.gameObject.CompareTag("Player"))
+        {
+            if (collision.gameObject.TryGetComponent<IDamageable>(out IDamageable damageable))
+            {
+                damageable.TakeDamage(1);
+            }
+        }
+    }
+
+
+    //////////////////////
+    //Interface methods///
+    //////////////////////
+    
+    public void TakeDamage(float damageIn)
+    {
+        health.currentHealth -= damageIn;
+    }
+
+}
