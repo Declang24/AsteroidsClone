@@ -6,20 +6,24 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private Texture2D cursorSprite;
     private CursorMode cursorMode = CursorMode.Auto;
+    private GlobalInput input;
     private Vector2 hotspot = new Vector2(16, 16);
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         Cursor.SetCursor(cursorSprite, hotspot, cursorMode);
+        input = FindFirstObjectByType<GlobalInput>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnEnable()
     {
-        if (Input.GetKeyUp(KeyCode.R))
-        {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        }
+        input.ResetPressed += ResetGame;
+    }
+
+    void ResetGame()
+    {
+        Debug.Log("Resetting Scene...");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

@@ -4,11 +4,16 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 {
     [Header("Primary Stats")]
     public float speed = 10f;
+
     private Vector2 moveInput;
+    private Vector2 mousePos;
     private Vector2 screenBoundary;
+
     private float objWidth;
     private float objHeight;
+
     private HealthComponent health;
+    private PlayerInput input;
     public GameObject spriteObj;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -18,13 +23,16 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         objWidth = spriteObj.GetComponent<SpriteRenderer>().bounds.size.x / 2;
         objHeight = spriteObj.GetComponent<SpriteRenderer>().bounds.size.y / 2;
         health = GetComponent<HealthComponent>();
+        input = GetComponent<PlayerInput>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        moveInput.x = Input.GetAxis("Horizontal") * speed * Time.deltaTime;
-        moveInput.y = Input.GetAxis("Vertical") * speed * Time.deltaTime;
+        //moveInput.x = Input.GetAxis("Horizontal") * speed * Time.deltaTime;
+        //moveInput.y = Input.GetAxis("Vertical") * speed * Time.deltaTime;
+        mousePos = input.Look;
+        moveInput = speed * Time.deltaTime * input.Move;
 
         transform.Translate(moveInput.x, moveInput.y, 0);
         CalculateBounds();
@@ -51,7 +59,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     //GetTargetVector - Retrieve vector from mouse pos to target, calculate rotation and return value
     public float GetTargetVector()
     {
-        Vector3 rotOffset = Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position; //Get direction vector
+        Vector3 rotOffset = Camera.main.ScreenToWorldPoint(mousePos) - transform.position; //Get direction vector
         float rot_z = Mathf.Atan2(rotOffset.y, rotOffset.x) * Mathf.Rad2Deg; //Calculate look angle and convert to degrees
         return rot_z;
     }
