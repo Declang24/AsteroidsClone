@@ -16,6 +16,7 @@ public class PlayerInput : MonoBehaviour
 
     public Vector2 Move => move.ReadValue<Vector2>(); //Lambda method to store read value of a vector2 into the move variable
     public Vector2 Look => look.ReadValue<Vector2>();
+    public bool FireHeld => fire.IsPressed();
 
     private void Awake()
     {
@@ -30,19 +31,12 @@ public class PlayerInput : MonoBehaviour
     {
         plMap.Enable(); //Enables input actions
 
-        fire.performed += OnFire; //Subscribe OnFire method to fire's performed event, Onfire will be called when fire
+        //fire.performed += OnFire; //Subscribe OnFire method to fire's performed event, Onfire will be called when fire
                                   //input is performed
     }
 
     private void OnDisable()
     {
         plMap.Disable();
-
-        fire.performed -= OnFire;
-    }
-
-    private void OnFire(InputAction.CallbackContext context)
-    {
-        Debug.Log("Player fired");
     }
 }

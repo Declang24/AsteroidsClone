@@ -8,31 +8,34 @@ public class PlayerShoot : MonoBehaviour
     [SerializeField] private Transform firePoint;
 
     [SerializeField] private GameObject bullet;
+    private PlayerInput input;
     public float fireRate = 1.0f;
     bool canShoot = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         pm = GetComponent<PlayerMovement>();
+        input = GetComponent<PlayerInput>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        if(Input.GetMouseButton(0) && canShoot)
+        if(input.FireHeld)
         {
-            //Fires bullet from player at mouse position
             Fire();
         }
     }
 
     void Fire()
     {
-        shootAngle = pm.GetTargetVector();
-        Instantiate(bullet, firePoint.position, Quaternion.Euler(new Vector3(0, 0, shootAngle - 90)));
-        canShoot = false;
-        StartCoroutine("ReloadShot");
+        if(canShoot)
+        {
+            shootAngle = pm.GetTargetVector();
+            Instantiate(bullet, firePoint.position, Quaternion.Euler(new Vector3(0, 0, shootAngle - 90)));
+            canShoot = false;
+            StartCoroutine("ReloadShot");
+        }
     }
 
     IEnumerator ReloadShot()
