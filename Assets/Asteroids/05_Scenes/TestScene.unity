@@ -392,7 +392,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1509122227
 Transform:
   m_ObjectHideFlags: 0
@@ -613,6 +613,18 @@ PrefabInstance:
     - target: {fileID: 3737749578967454855, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3952241412505375727, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
+      propertyPath: maxSpeed
+      value: 10.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3952241412505375727, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
+      propertyPath: accelRate
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 3952241412505375727, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
+      propertyPath: decelRate
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 5653773465092023909, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
       propertyPath: m_Name

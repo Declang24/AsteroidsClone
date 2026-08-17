@@ -3,7 +3,10 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour, IDamageable
 {
     [Header("Primary Stats")]
-    public float speed = 10f;
+    public float maxSpeed = 80f;
+    public float accelRate = 10f; //MoveTowards Step
+    public float decelRate = 20f; //MoveTowards Step
+    private Vector2 currentVelocity;
 
     private Vector2 moveInput;
     private Vector2 mousePos;
@@ -29,14 +32,25 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     // Update is called once per frame
     void Update()
     {
-        //moveInput.x = Input.GetAxis("Horizontal") * speed * Time.deltaTime;
-        //moveInput.y = Input.GetAxis("Vertical") * speed * Time.deltaTime;
+        currentVelocity = DetermineVelocity();
         mousePos = input.Look;
-        moveInput = speed * Time.deltaTime * input.Move;
 
-        transform.Translate(moveInput.x, moveInput.y, 0);
+        transform.Translate(currentVelocity * Time.deltaTime, Space.World);
         CalculateBounds();
         LookAtMouse();   
+    }
+
+    private Vector2 DetermineVelocity()
+    {
+        //Determine if input is being made in either axis, configure accel value accordingly
+        float xAccel = (input.Move.x != 0) ? accelRate : decelRate;
+        float yAccel = (input.Move.y != 0) ? accelRate : decelRate;
+
+        //Accounts for both accel and decel calculation, Time.deltaTime makes accel rate relatively suitable per frame
+        currentVelocity.x = Mathf.MoveTowards(currentVelocity.x, input.Move.x * maxSpeed, xAccel * Time.deltaTime);
+        currentVelocity.y = Mathf.MoveTowards(currentVelocity.y, input.Move.y * maxSpeed, yAccel * Time.deltaTime);
+
+        return currentVelocity;
     }
 
     
