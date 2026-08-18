@@ -56,7 +56,9 @@ public class EnemyBehaviour : MonoBehaviour, IDamageable
     
     public void TakeDamage(float damageIn)
     {
+        Debug.Log($"Health: {health}, Damage received: {damageIn}");
         health.currentHealth -= damageIn;
+        Debug.Log($"Resulting health: {health}");
     }
 
 }

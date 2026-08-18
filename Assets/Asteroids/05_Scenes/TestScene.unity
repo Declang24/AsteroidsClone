@@ -392,7 +392,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1509122227
 Transform:
   m_ObjectHideFlags: 0
@@ -574,6 +574,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1603788004057086621, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198807315341605680, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
+      propertyPath: bulletGO
+      value: 
+      objectReference: {fileID: 5630995023948177178, guid: b35e744b77bb9454f974793c262be043, type: 3}
+    - target: {fileID: 3198807315341605680, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
+      propertyPath: bulletSpeed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198807315341605680, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
+      propertyPath: bulletDamage
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3198807315341605680, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
+      propertyPath: bulletLifetime
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3737749578967454855, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.43
@@ -616,7 +636,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3952241412505375727, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
       propertyPath: maxSpeed
-      value: 10.5
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 3952241412505375727, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
       propertyPath: accelRate

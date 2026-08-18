@@ -7,7 +7,12 @@ public class PlayerShoot : MonoBehaviour
     float shootAngle;
     [SerializeField] private Transform firePoint;
 
-    [SerializeField] private GameObject bullet;
+    [Header("Bullet Properties")]
+    [SerializeField] private GameObject bulletGO; ///    "Bullet GameObject"
+    [SerializeField] private float bulletLifetime = 2f;
+    [SerializeField] private float bulletSpeed = 5f;
+    [SerializeField] private float bulletDamage = 1f;
+
     private PlayerInput input;
     public float fireRate = 1.0f;
     bool canShoot = true;
@@ -32,7 +37,8 @@ public class PlayerShoot : MonoBehaviour
         if(canShoot)
         {
             shootAngle = pm.GetTargetVector();
-            Instantiate(bullet, firePoint.position, Quaternion.Euler(new Vector3(0, 0, shootAngle - 90)));
+            GameObject bulletPrefab = Instantiate(bulletGO, firePoint.position, Quaternion.Euler(new Vector3(0, 0, shootAngle - 90)));
+            bulletPrefab.GetComponent<Bullet>().SetParameters(bulletLifetime, bulletSpeed, bulletDamage);
             canShoot = false;
             StartCoroutine("ReloadShot");
         }

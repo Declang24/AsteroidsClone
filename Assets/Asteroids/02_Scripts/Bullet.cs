@@ -9,7 +9,7 @@ public class Bullet : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        KillBullet();
+
     }
 
     // Update is called once per frame
@@ -18,16 +18,20 @@ public class Bullet : MonoBehaviour
         transform.Translate(Vector3.up * speed * Time.deltaTime);
     }
 
-    void KillBullet()
+    public void SetParameters(float lifetimeIn, float speedIn, float damageIn)
     {
-        Destroy(gameObject, lifetime);
+        lifetime = lifetimeIn;
+        speed = speedIn;
+        damage = damageIn;
+        Debug.Log($"Bullet successfully initialised:\nLifetime: {lifetime},\nSpeed: {speed},\nDamage: {damage}");
+        Destroy(this.gameObject, lifetime);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnCollisionEnter2D(Collision2D collision) //Bullet will do this TO the collided gameobject
     {
         if (collision.gameObject.TryGetComponent<IDamageable>(out IDamageable damageable))
         {
-            damageable.TakeDamage(1);
+            damageable.TakeDamage(damage);
             Destroy(gameObject);
         }
 
@@ -36,5 +40,12 @@ public class Bullet : MonoBehaviour
         //    Destroy(collision.gameObject); //Note: Edit enemies or asteroids, this currently has no use case
         //    Destroy(gameObject);
         //}
+    }
+
+    //Getters
+
+    public float GetDamage()
+    {
+        return damage;
     }
 }
