@@ -137,6 +137,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GlobalInput
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+--- !u!114 &118305278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 118305272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad7465aa31092f1429f77bdad5f63d4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreateWrapCameras
+  baseCam: {fileID: 519420031}
+  wrapCam: {fileID: 8678854702988658498, guid: ae23a12b9bbee8540864cddc06c2685b, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -377,6 +391,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+--- !u!114 &1299324123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1299324110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed7a78423bd1d034e907bc84e3e4d0a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScreenWrap
 --- !u!1 &1509122226
 GameObject:
   m_ObjectHideFlags: 0
@@ -392,7 +418,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1509122227
 Transform:
   m_ObjectHideFlags: 0
@@ -516,11 +542,11 @@ PrefabInstance:
       objectReference: {fileID: 2800000, guid: f298cdd4595a34d4c99edf1a5449811a, type: 3}
     - target: {fileID: 3201108608867109280, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.54694
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3201108608867109280, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.11931
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3201108608867109280, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
       propertyPath: m_LocalPosition.z
@@ -565,6 +591,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7350231322845502689, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
       insertIndex: -1
       addedObject: {fileID: 118305275}
+    - targetCorrespondingSourceObject: {fileID: 7350231322845502689, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 118305278}
   m_SourcePrefab: {fileID: 100100000, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
 --- !u!1001 &1313466047442491572
 PrefabInstance:
@@ -576,7 +605,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1603788004057086621, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3198807315341605680, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
       propertyPath: bulletGO
@@ -584,15 +613,15 @@ PrefabInstance:
       objectReference: {fileID: 5630995023948177178, guid: b35e744b77bb9454f974793c262be043, type: 3}
     - target: {fileID: 3198807315341605680, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
       propertyPath: bulletSpeed
-      value: 5
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 3198807315341605680, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
       propertyPath: bulletDamage
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3198807315341605680, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
       propertyPath: bulletLifetime
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3737749578967454855, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
       propertyPath: m_LocalPosition.x
@@ -660,6 +689,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5653773465092023909, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1299324119}
+    - targetCorrespondingSourceObject: {fileID: 5653773465092023909, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1299324123}
   m_SourcePrefab: {fileID: 100100000, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
 --- !u!1001 &3486275813157736668
 PrefabInstance:

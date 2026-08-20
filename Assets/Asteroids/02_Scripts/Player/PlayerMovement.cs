@@ -32,11 +32,12 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     // Update is called once per frame
     void Update()
     {
+        
         currentVelocity = DetermineVelocity();
         mousePos = input.Look;
 
         transform.Translate(currentVelocity * Time.deltaTime, Space.World);
-        CalculateBounds();
+        //CalculateBounds();
         LookAtMouse();   
     }
 
