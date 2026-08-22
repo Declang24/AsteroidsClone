@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 public class ScreenWrap : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         CameraUtil.CalculateDimensions();
     }

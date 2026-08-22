@@ -6,6 +6,7 @@ public class PlayerShoot : MonoBehaviour
     PlayerMovement pm;
     float shootAngle;
     [SerializeField] private Transform firePoint;
+    [SerializeField] private GameObject bulletContainer;
 
     [Header("Bullet Properties")]
     [SerializeField] private GameObject bulletGO; ///    "Bullet GameObject"
@@ -38,6 +39,7 @@ public class PlayerShoot : MonoBehaviour
         {
             shootAngle = pm.GetTargetVector();
             GameObject bulletPrefab = Instantiate(bulletGO, firePoint.position, Quaternion.Euler(new Vector3(0, 0, shootAngle - 90)));
+            bulletPrefab.transform.parent = bulletContainer.transform;
             bulletPrefab.GetComponent<Bullet>().SetParameters(bulletLifetime, bulletSpeed, bulletDamage);
             canShoot = false;
             StartCoroutine("ReloadShot");
