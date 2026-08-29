@@ -4,6 +4,7 @@ public class EnemyBehaviour : MonoBehaviour, IDamageable
 {
     public float speed = 5f;
     [SerializeField] private Transform plTarget;
+    private bool canChase = false; //Can chase player
     private SpriteRenderer spriteObj;
     private HealthComponent health;
     //Enemy should move towards player constantly and rotate to face them
@@ -13,15 +14,20 @@ public class EnemyBehaviour : MonoBehaviour, IDamageable
     {
         spriteObj = GetComponentInChildren<SpriteRenderer>(); //Retrieves Sprite Renderer found in sprite child of enemy
         health = GetComponent<HealthComponent>();
+        SetChase(true);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (plTarget != null)
+        if(plTarget != null)
         {
-            Chase(plTarget); //Chase Player
             LookAtPlayer(plTarget); //Look at Player
+
+            if (canChase)
+            {
+                Chase(plTarget); //Chase Player
+            }
         }
     }
 
@@ -59,6 +65,15 @@ public class EnemyBehaviour : MonoBehaviour, IDamageable
         Debug.Log($"Health: {health}, Damage received: {damageIn}");
         health.currentHealth -= damageIn;
         Debug.Log($"Resulting health: {health}");
+    }
+
+    //////////////////////
+    ///Getters, Setters///
+    //////////////////////
+    
+    private void SetChase(bool chaseFlag)
+    {
+        canChase = chaseFlag;
     }
 
 }

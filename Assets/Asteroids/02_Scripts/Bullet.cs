@@ -23,7 +23,7 @@ public class Bullet : MonoBehaviour
         lifetime = lifetimeIn;
         speed = speedIn;
         damage = damageIn;
-        Debug.Log($"Bullet successfully initialised:\nLifetime: {lifetime},\nSpeed: {speed},\nDamage: {damage}");
+        //Debug.Log($"Bullet successfully initialised:\nLifetime: {lifetime},\nSpeed: {speed},\nDamage: {damage}");
         Destroy(this.gameObject, lifetime);
     }
 

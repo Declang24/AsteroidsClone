@@ -13,7 +13,7 @@ public class CreateWrapCameras : MonoBehaviour
         //Width and heightOffset values (In start)
         widthOffset = new Vector3(0, 2 * baseCam.orthographicSize, 0);
         heightOffset = new Vector3(widthOffset.y * baseCam.aspect, 0, 0);
-        Debug.Log($"CameraUtil values - Height: {CameraUtil.height}, Width - {CameraUtil.width}");
+        //Debug.Log($"CameraUtil values - Height: {CameraUtil.height}, Width - {CameraUtil.width}");
 
         Camera camRight = CreateCamAtPos(widthOffset, "right");
         Camera camLeft = CreateCamAtPos(-widthOffset, "left");
