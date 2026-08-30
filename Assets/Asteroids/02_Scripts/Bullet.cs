@@ -27,19 +27,13 @@ public class Bullet : MonoBehaviour
         Destroy(this.gameObject, lifetime);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision) //Bullet will do this TO the collided gameobject
+    private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.TryGetComponent<IDamageable>(out IDamageable damageable))
         {
             damageable.TakeDamage(damage);
             Destroy(gameObject);
         }
-
-        //if (collision.gameObject.CompareTag("Enemy"))
-        //{
-        //    Destroy(collision.gameObject); //Note: Edit enemies or asteroids, this currently has no use case
-        //    Destroy(gameObject);
-        //}
     }
 
     //Getters

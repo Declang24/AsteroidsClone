@@ -44,9 +44,9 @@ public class EnemyBehaviour : MonoBehaviour, IDamageable
         spriteObj.transform.rotation = Quaternion.Euler(0, 0, rot_z);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Player"))
         {
             if (collision.gameObject.TryGetComponent<IDamageable>(out IDamageable damageable))
             {
@@ -59,7 +59,7 @@ public class EnemyBehaviour : MonoBehaviour, IDamageable
     //////////////////////
     //Interface methods///
     //////////////////////
-    
+
     public void TakeDamage(float damageIn)
     {
         Debug.Log($"Health: {health}, Damage received: {damageIn}");

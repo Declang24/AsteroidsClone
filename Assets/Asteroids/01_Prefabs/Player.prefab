@@ -170,7 +170,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ac6b6edf837f74b890b2aaf628ceea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 12.5
+  maxSpeed: 80
+  accelRate: 10
+  decelRate: 20
   spriteObj: {fileID: 4059659056800295238}
 --- !u!114 &3198807315341605680
 MonoBehaviour:
@@ -185,7 +187,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShoot
   firePoint: {fileID: 5938008798275913616}
-  bullet: {fileID: 5630995023948177178, guid: b35e744b77bb9454f974793c262be043, type: 3}
+  bulletContainer: {fileID: 0}
+  bulletGO: {fileID: 0}
+  bulletLifetime: 2
+  bulletSpeed: 5
+  bulletDamage: 1
   fireRate: 0.25
 --- !u!61 &1603788004057086621
 BoxCollider2D:
@@ -217,7 +223,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
