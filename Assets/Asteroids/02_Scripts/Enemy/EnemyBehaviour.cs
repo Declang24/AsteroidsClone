@@ -65,6 +65,11 @@ public class EnemyBehaviour : MonoBehaviour, IDamageable
         Debug.Log($"Health: {health}, Damage received: {damageIn}");
         health.currentHealth -= damageIn;
         Debug.Log($"Resulting health: {health}");
+
+        if (health.currentHealth <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 
     //////////////////////

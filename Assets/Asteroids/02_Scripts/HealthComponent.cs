@@ -10,14 +10,4 @@ public class HealthComponent : MonoBehaviour
     {
         currentHealth = maxhealth;
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (currentHealth <= 0)
-        {
-            Destroy(gameObject);
-            Debug.Log(gameObject.name + " has been destroyed.");
-        }
-    }
 }

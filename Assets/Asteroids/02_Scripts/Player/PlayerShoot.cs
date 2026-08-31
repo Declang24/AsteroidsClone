@@ -38,8 +38,7 @@ public class PlayerShoot : MonoBehaviour
         if(canShoot)
         {
             shootAngle = pm.GetTargetVector();
-            GameObject bulletPrefab = Instantiate(bulletGO, firePoint.position, Quaternion.Euler(new Vector3(0, 0, shootAngle - 90)));
-            bulletPrefab.transform.parent = bulletContainer.transform;
+            GameObject bulletPrefab = Instantiate(bulletGO, firePoint. position,Quaternion.Euler(new Vector3(0, 0, shootAngle - 90)), bulletContainer.transform);
             bulletPrefab.GetComponent<Bullet>().SetParameters(bulletLifetime, bulletSpeed, bulletDamage);
             canShoot = false;
             StartCoroutine("ReloadShot");

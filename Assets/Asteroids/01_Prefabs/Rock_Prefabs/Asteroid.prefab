@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 5703367214101614197}
   m_Layer: 0
   m_Name: Asteroid
-  m_TagString: Untagged
+  m_TagString: Asteroid
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -223,7 +223,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88aa3245858741647ad6b7ed5c2b1226, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Asteroid
-  speed: 20
+  size: 0
+  minSpeed: 20
+  maxSpeed: 100
+  damageToPlayer: 10000
+  asteroidPieces: 2
+  asteroidContainer: {fileID: 0}
+  asteroidMedium: {fileID: 3595542418858684161, guid: c33a15d2afeb90a41bb7dd46cea8d6ef, type: 3}
+  asteroidSmall: {fileID: 8329836518192432950, guid: 5c713e3ffb3b54848b9f87698b9f6a7d, type: 3}
 --- !u!114 &8131767034537596839
 MonoBehaviour:
   m_ObjectHideFlags: 0

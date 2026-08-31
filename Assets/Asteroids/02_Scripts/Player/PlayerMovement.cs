@@ -86,5 +86,11 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     public void TakeDamage(float damageIn)
     {
         health.currentHealth -= damageIn;
+
+        if (health.currentHealth <= 0)
+        {
+            Debug.Log("Player died!");
+            Destroy(gameObject);
+        }
     }
 }
