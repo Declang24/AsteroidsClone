@@ -13,13 +13,25 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 252113550935176772, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
+      propertyPath: nextSizeDown
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 252113550935176772, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
       propertyPath: asteroidSmall
       value: 
-      objectReference: {fileID: 8329836518192432950}
+      objectReference: {fileID: 0}
+    - target: {fileID: 252113550935176772, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
+      propertyPath: asteroidMedium
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 252113550935176772, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
       propertyPath: asteroidPieces
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 252113550935176772, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
+      propertyPath: asteroidContainer
+      value: 
+      objectReference: {fileID: 6205091008317022936, guid: 6c7c62424ef34d147a2d08622822a2ad, type: 3}
     - target: {fileID: 1296072533250556750, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
       propertyPath: m_Points.m_Paths.Array.data[0].Array.size
       value: 3
@@ -137,8 +149,3 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
---- !u!1 &8329836518192432950 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4297419219977858669, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
-  m_PrefabInstance: {fileID: 5204479109829798235}
-  m_PrefabAsset: {fileID: 0}

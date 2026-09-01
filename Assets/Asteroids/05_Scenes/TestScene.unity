@@ -737,11 +737,6 @@ PrefabInstance:
       addedObject: {fileID: 1442029797}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6c7c62424ef34d147a2d08622822a2ad, type: 3}
---- !u!1 &1585846741269971932 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6205091008317022936, guid: 6c7c62424ef34d147a2d08622822a2ad, type: 3}
-  m_PrefabInstance: {fileID: 1585846741269971931}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1585846741269971933 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7190334339028213765, guid: 6c7c62424ef34d147a2d08622822a2ad, type: 3}
@@ -817,10 +812,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 118305280}
     m_Modifications:
-    - target: {fileID: 1137884550990792234, guid: 848a1410e7a21b64783d9885e0db474e, type: 3}
-      propertyPath: asteroidContainer
-      value: 
-      objectReference: {fileID: 1585846741269971932}
     - target: {fileID: 1620793312039153173, guid: 848a1410e7a21b64783d9885e0db474e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.33668
@@ -954,7 +945,7 @@ PrefabInstance:
     - target: {fileID: 252113550935176772, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
       propertyPath: asteroidContainer
       value: 
-      objectReference: {fileID: 1585846741269971932}
+      objectReference: {fileID: 1585846741269971933}
     - target: {fileID: 1296072533250556750, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
       propertyPath: m_IsTrigger
       value: 0

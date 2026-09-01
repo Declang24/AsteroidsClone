@@ -200,7 +200,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: b0255b97c0e5b2a4ea95594cbcd1c1c3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -227,10 +227,8 @@ MonoBehaviour:
   minSpeed: 20
   maxSpeed: 100
   damageToPlayer: 10000
-  asteroidPieces: 2
-  asteroidContainer: {fileID: 0}
-  asteroidMedium: {fileID: 3595542418858684161, guid: c33a15d2afeb90a41bb7dd46cea8d6ef, type: 3}
-  asteroidSmall: {fileID: 8329836518192432950, guid: 5c713e3ffb3b54848b9f87698b9f6a7d, type: 3}
+  asteroidPieces: 3
+  nextSizeDown: {fileID: 3595542418858684161, guid: c33a15d2afeb90a41bb7dd46cea8d6ef, type: 3}
 --- !u!114 &8131767034537596839
 MonoBehaviour:
   m_ObjectHideFlags: 0

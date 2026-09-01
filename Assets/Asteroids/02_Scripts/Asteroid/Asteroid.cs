@@ -11,18 +11,13 @@ public class Asteroid : MonoBehaviour, IDamageable
     [SerializeField] private float minSpeed, maxSpeed;
     [SerializeField] private float damageToPlayer = 10000f;
     [SerializeField] private int asteroidPieces = 2;
-    [SerializeField] private GameObject asteroidContainer;
 
     [Header("Asteroid Sizes")]
-    [SerializeField] private GameObject asteroidMedium;
-    [SerializeField] private GameObject asteroidSmall;
+    [SerializeField] private GameObject nextSizeDown;
 
 
     private float dirX, dirY; private Vector3 spawnAngle; //Containers for determining angle of spawned asteroid
     private float speed;
-
-    /// Actions
-    public static event Action<GameObject> onAsteroidDeath;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,7 +33,6 @@ public class Asteroid : MonoBehaviour, IDamageable
 
     private void FixedUpdate()
     {
-        //body.AddForce(new Vector2(dirX, dirY), ForceMode2D.Force); //Continual movement?
         body.linearVelocity = spawnAngle * speed * Time.deltaTime;
     }
 
@@ -62,12 +56,14 @@ public class Asteroid : MonoBehaviour, IDamageable
     {
         if (size == AsteroidSize.Large)
         {
-            SpawnChildren(asteroidMedium, AsteroidSize.Medium);        
+            SpawnChildren(nextSizeDown, AsteroidSize.Medium);        
         }
         else if (size == AsteroidSize.Medium)
         {
-            SpawnChildren(asteroidSmall, AsteroidSize.Small);
+            SpawnChildren(nextSizeDown, AsteroidSize.Small);
         }
+
+        //Small asteroids are just destroyed
     }
 
 
@@ -78,15 +74,23 @@ public class Asteroid : MonoBehaviour, IDamageable
             return;
         }
 
-        for (int i = 0; i <= asteroidPieces; i++)
+        // Can edit asteroidPieces in the inspector
+        for (int i = 0; i < asteroidPieces; i++)
         {
-            Debug.Log($"Asteroid of size {nextSize} spawned");
+            // Get spawnDirection and speed of a given asteroid piece
             Vector3 newSpawnDir = GetSpawnAngle();
             float newSpeed = GetSpeed();
-            GameObject asteroidPiece = Instantiate(childPrefab, transform.position, 
-                                                  Quaternion.Euler(newSpawnDir.x, newSpawnDir.y, 0)
-                                                  );
+            
+            // Instantiate piece, store rigidbody2D and change name
+            GameObject asteroidPiece = Instantiate(childPrefab, transform.position, Quaternion.identity, transform.parent);
+            Rigidbody2D tempBody = asteroidPiece.GetComponent<Rigidbody2D>();
             asteroidPiece.name = $"{asteroidPiece.name}{i + 1}";
+
+            // Project every asteroid piece into a random direction
+            if (tempBody != null)
+            {
+                tempBody.linearVelocity = newSpawnDir * newSpeed * Time.deltaTime;
+            }
         }
 
     }
@@ -101,7 +105,6 @@ public class Asteroid : MonoBehaviour, IDamageable
         {
             Debug.Log("Asteroid is being destroyed in asteroid script");
             SplitAsteroid();
-            onAsteroidDeath?.Invoke(gameObject);
             Destroy(gameObject);
         }
     }
@@ -115,7 +118,6 @@ public class Asteroid : MonoBehaviour, IDamageable
             if (collision.gameObject.TryGetComponent<IDamageable>(out IDamageable damageable))
             {
                 damageable.TakeDamage(damageToPlayer); //Instant kill
-                //Debug.Log($"{collision.gameObject.name} has taken {damageToPlayer} damage");
             }
 
         }
