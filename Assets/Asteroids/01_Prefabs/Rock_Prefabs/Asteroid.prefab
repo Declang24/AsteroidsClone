@@ -196,9 +196,9 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 5
+  m_Mass: 25
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0.15
   m_GravityScale: 0
   m_Material: {fileID: 6200000, guid: b0255b97c0e5b2a4ea95594cbcd1c1c3, type: 2}
   m_IncludeLayers:
@@ -225,7 +225,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Asteroid
   size: 0
   minSpeed: 20
-  maxSpeed: 100
+  maxSpeed: 120
+  minSpin: 0
+  maxSpin: 12
   damageToPlayer: 10000
   asteroidPieces: 3
   nextSizeDown: {fileID: 3595542418858684161, guid: c33a15d2afeb90a41bb7dd46cea8d6ef, type: 3}

@@ -3,21 +3,21 @@ using System;
 
 public class Asteroid : MonoBehaviour, IDamageable
 {
-    public enum AsteroidSize { Large, Medium, Small }
-    public AsteroidSize size;
-
     private HealthComponent health;
     private Rigidbody2D body;
     [SerializeField] private float minSpeed, maxSpeed;
+    [SerializeField] private float minSpin, maxSpin;
     [SerializeField] private float damageToPlayer = 10000f;
     [SerializeField] private int asteroidPieces = 2;
 
     [Header("Asteroid Sizes")]
     [SerializeField] private GameObject nextSizeDown;
+    public enum AsteroidSize { Large, Medium, Small }
+    public AsteroidSize size;
 
 
     private float dirX, dirY; private Vector3 spawnAngle; //Containers for determining angle of spawned asteroid
-    private float speed;
+    private float speed; private float spinVal;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,14 +26,11 @@ public class Asteroid : MonoBehaviour, IDamageable
         body = GetComponent<Rigidbody2D>();
 
         speed = GetSpeed();
+        spinVal = GetTorqueValue();
         spawnAngle = GetSpawnAngle(); //Get Vector3 direction of asteroid
-        Debug.Log($"Asteroid spawned with an angle of: {dirX}, {dirY}, Speed of: {speed}");
-
-    }
-
-    private void FixedUpdate()
-    {
         body.linearVelocity = spawnAngle * speed * Time.deltaTime;
+        body.AddTorque(spinVal, ForceMode2D.Impulse);
+        Debug.Log($"Asteroid spawned with an angle of: {dirX}, {dirY},\nSpeed of: {speed}, Spin of: {spinVal}");
     }
 
     private Vector3 GetSpawnAngle()
@@ -44,6 +41,11 @@ public class Asteroid : MonoBehaviour, IDamageable
         Vector3 spawnDir = new Vector3(dirX, dirY, 0f).normalized;
 
         return spawnDir;
+    }
+
+    private float GetTorqueValue()
+    {
+        return UnityEngine.Random.Range(minSpin, maxSpin);
     }
 
     private float GetSpeed()
@@ -119,7 +121,6 @@ public class Asteroid : MonoBehaviour, IDamageable
             {
                 damageable.TakeDamage(damageToPlayer); //Instant kill
             }
-
         }
     }
 }

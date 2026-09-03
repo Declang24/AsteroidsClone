@@ -13,6 +13,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 252113550935176772, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
+      propertyPath: maxSpin
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 252113550935176772, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
       propertyPath: nextSizeDown
       value: 
       objectReference: {fileID: 8329836518192432950, guid: 5c713e3ffb3b54848b9f87698b9f6a7d, type: 3}
@@ -112,6 +116,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -1360591460549711314, guid: 95625bb43994bbe43b4c23438218699c, type: 3}
+    - target: {fileID: 8303152293553081962, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
+      propertyPath: m_Mass
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8358278561080585822, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
