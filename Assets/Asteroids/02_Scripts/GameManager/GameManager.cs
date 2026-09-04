@@ -14,7 +14,6 @@ public class GameManager : MonoBehaviour
     {
         Cursor.SetCursor(cursorSprite, hotspot, cursorMode);
         input = FindFirstObjectByType<GlobalInput>();
-
     }
 
     private void OnEnable()
