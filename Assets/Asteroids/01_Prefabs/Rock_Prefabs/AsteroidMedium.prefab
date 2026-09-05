@@ -17,6 +17,10 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 252113550935176772, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
+      propertyPath: scoreVal
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 252113550935176772, guid: 3dbb9601deb61b04fbb5e48440cc62aa, type: 3}
       propertyPath: nextSizeDown
       value: 
       objectReference: {fileID: 8329836518192432950, guid: 5c713e3ffb3b54848b9f87698b9f6a7d, type: 3}

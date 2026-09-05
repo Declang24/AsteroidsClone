@@ -10,6 +10,10 @@ public class Asteroid : MonoBehaviour, IDamageable
     [SerializeField] private float damageToPlayer = 10000f;
     [SerializeField] private int asteroidPieces = 2;
 
+    [Header("Score Settings")]
+    [SerializeField] float scoreVal;
+    public static event Action<float> onScoreIncrement;
+
     [Header("Asteroid Sizes")]
     [SerializeField] private GameObject nextSizeDown;
     public enum AsteroidSize { Large, Medium, Small }
@@ -108,6 +112,7 @@ public class Asteroid : MonoBehaviour, IDamageable
             Debug.Log("Asteroid is being destroyed in asteroid script");
             SplitAsteroid();
             Destroy(gameObject);
+            onScoreIncrement?.Invoke(scoreVal);
         }
     }
 

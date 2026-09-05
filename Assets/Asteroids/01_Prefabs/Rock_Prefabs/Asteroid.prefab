@@ -223,14 +223,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88aa3245858741647ad6b7ed5c2b1226, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Asteroid
-  size: 0
   minSpeed: 20
   maxSpeed: 120
   minSpin: 0
   maxSpin: 12
   damageToPlayer: 10000
   asteroidPieces: 3
+  scoreVal: 10
   nextSizeDown: {fileID: 3595542418858684161, guid: c33a15d2afeb90a41bb7dd46cea8d6ef, type: 3}
+  size: 0
 --- !u!114 &8131767034537596839
 MonoBehaviour:
   m_ObjectHideFlags: 0

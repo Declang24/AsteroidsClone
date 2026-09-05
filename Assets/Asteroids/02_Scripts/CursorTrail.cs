@@ -17,7 +17,6 @@ public class CursorTrail : MonoBehaviour
     void Update()
     {
         mousePos = input.Look;
-        Debug.Log(mousePos);
         MoveGOPos();
     }
 
