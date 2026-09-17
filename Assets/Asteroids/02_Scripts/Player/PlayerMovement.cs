@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class PlayerMovement : MonoBehaviour, IDamageable
 {
@@ -18,6 +19,8 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     private HealthComponent health;
     private PlayerInput input;
     public GameObject spriteObj;
+
+    public static event Action onPlayerDeath;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -91,6 +94,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         {
             Debug.Log("Player died!");
             Destroy(gameObject);
+            onPlayerDeath?.Invoke(); //Tell Score manager player has died
         }
     }
 }

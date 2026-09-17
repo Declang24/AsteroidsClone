@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         Cursor.SetCursor(cursorSprite, hotspot, cursorMode);
+        //Cursor.lockState = CursorLockMode.Confined;
         input = FindFirstObjectByType<GlobalInput>();
     }
 

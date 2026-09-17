@@ -13,6 +13,7 @@ public class Asteroid : MonoBehaviour, IDamageable
     [Header("Score Settings")]
     [SerializeField] float scoreVal;
     public static event Action<float> onScoreIncrement;
+    public static event Action<float> onUpdateAsteroidCount;
 
     [Header("Asteroid Sizes")]
     [SerializeField] private GameObject nextSizeDown;
@@ -34,7 +35,8 @@ public class Asteroid : MonoBehaviour, IDamageable
         spawnAngle = GetSpawnAngle(); //Get Vector3 direction of asteroid
         body.linearVelocity = spawnAngle * speed * Time.deltaTime;
         body.AddTorque(spinVal, ForceMode2D.Impulse);
-        Debug.Log($"Asteroid spawned with an angle of: {dirX}, {dirY},\nSpeed of: {speed}, Spin of: {spinVal}");
+        onUpdateAsteroidCount?.Invoke(1); //Add 1 to asteroid count
+        //Debug.Log($"Asteroid spawned with an angle of: {dirX}, {dirY},\nSpeed of: {speed}, Spin of: {spinVal}");
     }
 
     private Vector3 GetSpawnAngle()
@@ -109,9 +111,9 @@ public class Asteroid : MonoBehaviour, IDamageable
 
         if (health.currentHealth <= 0)
         {
-            Debug.Log("Asteroid is being destroyed in asteroid script");
             SplitAsteroid();
             Destroy(gameObject);
+            onUpdateAsteroidCount?.Invoke(-1); //Decrement asteroid count on score manager
             onScoreIncrement?.Invoke(scoreVal);
         }
     }
