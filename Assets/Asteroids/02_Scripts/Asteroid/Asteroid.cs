@@ -56,7 +56,7 @@ public class Asteroid : MonoBehaviour, IDamageable
 
     private float GetSpeed()
     {
-        float newSpeed = UnityEngine.Random.Range(20f, 120f);
+        float newSpeed = UnityEngine.Random.Range(minSpeed, maxSpeed);
         return newSpeed;
     }
 

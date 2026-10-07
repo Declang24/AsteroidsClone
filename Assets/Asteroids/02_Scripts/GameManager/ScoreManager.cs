@@ -32,8 +32,15 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    private void UpdatePlayerStatus()
+    private void UpdatePlayerStatus(int livesIn)
     {
-        statusText.text = "You died! Press R to restart...";
+        if (livesIn == 0)
+        {
+            statusText.text = "You died! Press R to restart...";
+        }
+        else
+        {
+            statusText.text = $"You died! Player has {livesIn} lives left";
+        }
     }
 }

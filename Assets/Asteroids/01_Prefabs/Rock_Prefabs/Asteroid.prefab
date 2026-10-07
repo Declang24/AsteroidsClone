@@ -224,7 +224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Asteroid
   minSpeed: 20
-  maxSpeed: 120
+  maxSpeed: 200
   minSpin: 0
   maxSpin: 12
   damageToPlayer: 10000

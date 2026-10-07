@@ -1,12 +1,15 @@
 using UnityEngine;
 using System;
+using System.Collections;
 
 public class PlayerMovement : MonoBehaviour, IDamageable
 {
     [Header("Primary Stats")]
+    [SerializeField] private int lifeCount = 3;
     public float maxSpeed = 80f;
-    public float accelRate = 10f; //MoveTowards Step
-    public float decelRate = 20f; //MoveTowards Step
+    public float accelRate = 10f; // MoveTowards Step
+    public float decelRate = 20f; // MoveTowards Step
+    private float invulnTime = 2.5f; // Time before player is vulnerable again after respawning
     private Vector2 currentVelocity;
 
     private Vector2 moveInput;
@@ -19,8 +22,9 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     private HealthComponent health;
     private PlayerInput input;
     public GameObject spriteObj;
+    private BoxCollider2D playerCol;
 
-    public static event Action onPlayerDeath;
+    public static event Action<int> onPlayerDeath;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,6 +34,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         objHeight = spriteObj.GetComponent<SpriteRenderer>().bounds.size.y / 2;
         health = GetComponent<HealthComponent>();
         input = GetComponent<PlayerInput>();
+        playerCol = GetComponent<BoxCollider2D>();
     }
 
     // Update is called once per frame
@@ -46,11 +51,11 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 
     private Vector2 DetermineVelocity()
     {
-        //Determine if input is being made in either axis, configure accel value accordingly
+        // Determine if input is being made in either axis, configure accel value accordingly
         float xAccel = (input.Move.x != 0) ? accelRate : decelRate;
         float yAccel = (input.Move.y != 0) ? accelRate : decelRate;
 
-        //Accounts for both accel and decel calculation, Time.deltaTime makes accel rate relatively suitable per frame
+        // Accounts for both accel and decel calculation, Time.deltaTime makes accel rate relatively suitable per frame
         currentVelocity.x = Mathf.MoveTowards(currentVelocity.x, input.Move.x * maxSpeed, xAccel * Time.deltaTime);
         currentVelocity.y = Mathf.MoveTowards(currentVelocity.y, input.Move.y * maxSpeed, yAccel * Time.deltaTime);
 
@@ -58,7 +63,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     }
 
     
-    //Calculate Bounds - Contain player within screen boundaries
+    // Calculate Bounds - Contain player within screen boundaries
     void CalculateBounds()
     {
         Vector3 currentPos = transform.position; //Need variable to use Mathf.Clamp
@@ -67,19 +72,34 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         transform.position = currentPos;
     }
 
-    //LookAtMouse - Apply target vector calculation to object rotation
+    // LookAtMouse - Apply target vector calculation to object rotation
     void LookAtMouse()
     {
         float rot_z = GetTargetVector();
         spriteObj.transform.rotation = Quaternion.Euler(0f, 0f, rot_z - 90);
     }
 
-    //GetTargetVector - Retrieve vector from mouse pos to target, calculate rotation and return value
+    // GetTargetVector - Retrieve vector from mouse pos to target, calculate rotation and return value
     public float GetTargetVector()
     {
         Vector3 rotOffset = Camera.main.ScreenToWorldPoint(mousePos) - transform.position; //Get direction vector
         float rot_z = Mathf.Atan2(rotOffset.y, rotOffset.x) * Mathf.Rad2Deg; //Calculate look angle and convert to degrees
         return rot_z;
+    }
+
+    // HandlePlayerDeath - Determine life count of player and determine whether to "respawn" or destroy
+
+    public void HandlePlayerDeath()
+    {
+        if (lifeCount > 0)
+        {
+            transform.position = Vector2.zero;
+            StartCoroutine(HandleRespawn());
+        }
+        else // 0 or less
+        {
+            Destroy(gameObject);
+        }
     }
 
     //////////////////////
@@ -92,9 +112,23 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 
         if (health.currentHealth <= 0)
         {
-            Debug.Log("Player died!");
-            Destroy(gameObject);
-            onPlayerDeath?.Invoke(); //Tell Score manager player has died
+            lifeCount--;
+            Debug.Log($"Player died!\nLives left: {lifeCount}");
+            HandlePlayerDeath();
+            onPlayerDeath?.Invoke(lifeCount); // Tell Score manager player has lost life or died
         }
+    }
+
+    /////////////////////
+    ///Coroutines////////
+    /////////////////////
+    
+    IEnumerator HandleRespawn()
+    {
+        Debug.Log($"Player respawned, collider disabled for {invulnTime} seconds");
+        playerCol.enabled = false;
+        yield return new WaitForSeconds(invulnTime);
+        Debug.Log("Player collider enabled again");
+        playerCol.enabled = true;
     }
 }
