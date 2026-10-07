@@ -40,7 +40,7 @@ public class ScoreManager : MonoBehaviour
         }
         else
         {
-            statusText.text = $"You died! Player has {livesIn} lives left";
+            statusText.text = $"You died! Player has {livesIn} lives left...";
         }
     }
 }

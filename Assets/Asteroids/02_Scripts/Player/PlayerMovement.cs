@@ -23,6 +23,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     private PlayerInput input;
     public GameObject spriteObj;
     private BoxCollider2D playerCol;
+    [SerializeField] private SpriteRenderer sprite;
 
     public static event Action<int> onPlayerDeath;
 
@@ -35,6 +36,8 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         health = GetComponent<HealthComponent>();
         input = GetComponent<PlayerInput>();
         playerCol = GetComponent<BoxCollider2D>();
+
+        HandlePlayerDeath(); // Just for spawning
     }
 
     // Update is called once per frame
@@ -95,10 +98,21 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         {
             transform.position = Vector2.zero;
             StartCoroutine(HandleRespawn());
+            StartCoroutine(HandleRespawnBlink());
         }
         else // 0 or less
         {
             Destroy(gameObject);
+        }
+    }
+
+    // Toggle Sprite
+
+    public void ToggleSpriteRenderer()
+    {
+        if(sprite != null)
+        {
+            sprite.enabled = !sprite.enabled;
         }
     }
 
@@ -131,4 +145,18 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         Debug.Log("Player collider enabled again");
         playerCol.enabled = true;
     }
+
+    IEnumerator HandleRespawnBlink()
+    {
+        InvokeRepeating("ToggleSpriteRenderer", 0, 0.05f);
+        yield return new WaitForSeconds(invulnTime);
+        CancelInvoke("ToggleSpriteRenderer");
+
+        if (sprite.enabled == false) //Ensure its left on
+        {
+            ToggleSpriteRenderer();
+        }
+
+        
+    }    
 }

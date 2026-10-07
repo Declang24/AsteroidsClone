@@ -170,10 +170,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66ac6b6edf837f74b890b2aaf628ceea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  lifeCount: 3
   maxSpeed: 80
   accelRate: 10
   decelRate: 20
   spriteObj: {fileID: 4059659056800295238}
+  sprite: {fileID: 8245895103662299066}
 --- !u!114 &3198807315341605680
 MonoBehaviour:
   m_ObjectHideFlags: 0
