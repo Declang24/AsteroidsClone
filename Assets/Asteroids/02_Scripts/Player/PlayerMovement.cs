@@ -37,7 +37,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         input = GetComponent<PlayerInput>();
         playerCol = GetComponent<BoxCollider2D>();
 
-        HandlePlayerDeath(); // Just for spawning
+        HandlePlayerSpawn(); // Just for spawning
     }
 
     // Update is called once per frame
@@ -90,9 +90,9 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         return rot_z;
     }
 
-    // HandlePlayerDeath - Determine life count of player and determine whether to "respawn" or destroy
+    // HandlePlayerSpawn - Determine life count of player and determine whether to "respawn" or destroy
 
-    public void HandlePlayerDeath()
+    public void HandlePlayerSpawn()
     {
         if (lifeCount > 0)
         {
@@ -128,7 +128,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         {
             lifeCount--;
             Debug.Log($"Player died!\nLives left: {lifeCount}");
-            HandlePlayerDeath();
+            HandlePlayerSpawn();
             onPlayerDeath?.Invoke(lifeCount); // Tell Score manager player has lost life or died
         }
     }
