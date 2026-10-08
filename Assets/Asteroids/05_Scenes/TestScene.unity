@@ -636,7 +636,7 @@ Canvas:
   m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
-  m_PixelPerfect: 0
+  m_PixelPerfect: 1
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
@@ -1163,6 +1163,50 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      propertyPath: spawnDelayCurve.m_Curve.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      propertyPath: spawnDelayCurve.m_Curve.Array.data[0].time
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      propertyPath: spawnDelayCurve.m_Curve.Array.data[1].time
+      value: 0.9999999
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      propertyPath: spawnDelayCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      propertyPath: spawnDelayCurve.m_Curve.Array.data[1].value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      propertyPath: spawnDelayCurve.m_Curve.Array.data[0].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      propertyPath: spawnDelayCurve.m_Curve.Array.data[1].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      propertyPath: spawnDelayCurve.m_Curve.Array.data[0].outWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      propertyPath: spawnDelayCurve.m_Curve.Array.data[1].outWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      propertyPath: spawnDelayCurve.m_Curve.Array.data[0].tangentMode
+      value: 136
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      propertyPath: spawnDelayCurve.m_Curve.Array.data[1].tangentMode
+      value: 136
+      objectReference: {fileID: 0}
     - target: {fileID: 3081319824811604310, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
       propertyPath: baseCam
       value: 
@@ -1507,6 +1551,10 @@ PrefabInstance:
       propertyPath: objParent
       value: 
       objectReference: {fileID: 1585846741269971933}
+    - target: {fileID: 7534341451371400016, guid: 848a1410e7a21b64783d9885e0db474e, type: 3}
+      propertyPath: spawnDelay
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 7826733490277918245, guid: 848a1410e7a21b64783d9885e0db474e, type: 3}
       propertyPath: m_Name
       value: AsteroidManager

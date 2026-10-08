@@ -5,6 +5,7 @@ public class GameManager : MonoBehaviour
 {
 
     [SerializeField] private Texture2D cursorSprite;
+    [SerializeField] private AnimationCurve spawnDelayCurve; /// TBA
     private CursorMode cursorMode = CursorMode.Auto;
     private GlobalInput input;
     private Vector2 hotspot = new Vector2(16, 16);

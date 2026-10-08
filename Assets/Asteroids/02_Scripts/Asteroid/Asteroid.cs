@@ -1,14 +1,20 @@
 using UnityEngine;
 using System;
+using System.Collections;
+using UnityEditor.Rendering;
 
 public class Asteroid : MonoBehaviour, IDamageable
 {
     private HealthComponent health;
     private Rigidbody2D body;
+    private SpriteRenderer sprite;
+    private PolygonCollider2D col;
     [SerializeField] private float minSpeed, maxSpeed;
     [SerializeField] private float minSpin, maxSpin;
     [SerializeField] private float damageToPlayer = 10000f;
     [SerializeField] private int asteroidPieces = 2;
+    [SerializeField] private float spawnGracePeriod = 1f;
+    private float blinkPeriod = 0.8f;
 
     [Header("Score Settings")]
     [SerializeField] float scoreVal;
@@ -21,6 +27,13 @@ public class Asteroid : MonoBehaviour, IDamageable
     public AsteroidSize size;
 
 
+    [Header("Sprite Settings")]
+
+    // Default colours
+    [SerializeField] private Color active = Color.white;
+    [SerializeField] private Color inactive = Color.gray;
+
+
     private float dirX, dirY; private Vector3 spawnAngle; //Containers for determining angle of spawned asteroid
     private float speed; private float spinVal;
 
@@ -29,6 +42,8 @@ public class Asteroid : MonoBehaviour, IDamageable
     {
         health = GetComponent<HealthComponent>();
         body = GetComponent<Rigidbody2D>();
+        sprite = GetComponentInChildren<SpriteRenderer>();
+        col = GetComponent<PolygonCollider2D>();
 
         speed = GetSpeed();
         spinVal = GetTorqueValue();
@@ -37,6 +52,8 @@ public class Asteroid : MonoBehaviour, IDamageable
         body.AddTorque(spinVal, ForceMode2D.Impulse);
         onUpdateAsteroidCount?.Invoke(1); //Add 1 to asteroid count
         //Debug.Log($"Asteroid spawned with an angle of: {dirX}, {dirY},\nSpeed of: {speed}, Spin of: {spinVal}");
+
+        DetermineAsteroid(); //If large (newly spawned in) treat it as such
     }
 
     private Vector3 GetSpawnAngle()
@@ -58,6 +75,25 @@ public class Asteroid : MonoBehaviour, IDamageable
     {
         float newSpeed = UnityEngine.Random.Range(minSpeed, maxSpeed);
         return newSpeed;
+    }
+
+    private void DetermineAsteroid()
+    {
+        if (size == AsteroidSize.Large) // Should only happen to newly spawned asteroids, no pieces
+        {
+            // Gray out asteroid via SpriteRenderer for a certain amount of time, maybe make it blink a bit
+            // Disable collider as well, when time runs out, turn sprite to white and enable collider
+            StartCoroutine(HandleSpawnProperties());
+            StartCoroutine(AsteroidSpawnBlink());
+        }
+    }
+
+    public void ToggleSpriteRenderer()
+    {
+        if (sprite != null)
+        {
+            sprite.enabled = !sprite.enabled;
+        }
     }
 
     public void SplitAsteroid()
@@ -103,7 +139,7 @@ public class Asteroid : MonoBehaviour, IDamageable
 
     }
 
-    /// Interface Methods
+    // Interface Methods
 
     public void TakeDamage(float damageIn)
     {
@@ -118,7 +154,7 @@ public class Asteroid : MonoBehaviour, IDamageable
         }
     }
 
-    /// Trigger Collider stuff
+    // Trigger Collider stuff
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -129,5 +165,30 @@ public class Asteroid : MonoBehaviour, IDamageable
                 damageable.TakeDamage(damageToPlayer); //Instant kill
             }
         }
+    }
+
+    // Coroutines
+
+    IEnumerator HandleSpawnProperties()
+    {
+        col.enabled = false;
+        sprite.color = inactive;
+        yield return new WaitForSeconds(spawnGracePeriod);
+        col.enabled = true;
+        sprite.color = active;
+    }
+
+
+    IEnumerator AsteroidSpawnBlink()
+    {
+        InvokeRepeating("ToggleSpriteRenderer", 0, 0.05f);
+        yield return new WaitForSeconds(blinkPeriod);
+        CancelInvoke("ToggleSpriteRenderer");
+        if (sprite.enabled == false) //Ensure its left on
+        {
+            ToggleSpriteRenderer();
+        }
+
+
     }
 }
