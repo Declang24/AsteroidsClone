@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{800fc76f-200f-4242-9a05-75ee2c5fc64a}">
+		<property name="assetPath">
+			<value>cinematic_hit.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>3.4742857142857142</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{3b056502-b0d8-426c-8470-15acc2e95d20}</destination>
+		</relationship>
+	</object>
+</objects>

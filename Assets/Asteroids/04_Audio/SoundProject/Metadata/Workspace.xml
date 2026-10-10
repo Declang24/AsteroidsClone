@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="Workspace" id="{9b92da1f-0eaa-4c07-98fd-5ac92e853337}">
+		<property name="builtBanksOutputDirectory">
+			<value>D:/Unity Projects/AsteroidsClone/Assets/Asteroids/07_FMod</value>
+		</property>
+		<relationship name="masterEventFolder">
+			<destination>{f74e05d8-e058-43a8-8d00-1e74ac734e3d}</destination>
+		</relationship>
+		<relationship name="masterTagFolder">
+			<destination>{c7f3410b-5747-4817-a6f3-9806f746f83d}</destination>
+		</relationship>
+		<relationship name="masterEffectPresetFolder">
+			<destination>{50ee641c-cbc6-4d29-8f62-35a54430330a}</destination>
+		</relationship>
+		<relationship name="masterParameterPresetFolder">
+			<destination>{c7ae19ae-068b-4ad9-b65e-6115d0895191}</destination>
+		</relationship>
+		<relationship name="masterBankFolder">
+			<destination>{bd2a0885-a34c-4ae0-b399-e65bcf3284fb}</destination>
+		</relationship>
+		<relationship name="masterSandboxFolder">
+			<destination>{12a8bb14-b8f9-4502-984e-8a24a86f4d6b}</destination>
+		</relationship>
+		<relationship name="masterAssetFolder">
+			<destination>{3b056502-b0d8-426c-8470-15acc2e95d20}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{cae42aeb-d507-4ebe-a15b-2ca9bd51ac69}</destination>
+		</relationship>
+		<relationship name="profilerSessionFolder">
+			<destination>{d0b03044-4ecd-4e8c-a784-3c4d5f985a31}</destination>
+		</relationship>
+		<relationship name="platforms">
+			<destination>{77d4da96-0804-45f8-afdc-2836b0d0926f}</destination>
+		</relationship>
+	</object>
+</objects>
