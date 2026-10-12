@@ -50,6 +50,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBehaviour
   speed: 8
   plTarget: {fileID: 0}
+  enemyDeathSound:
+    Guid:
+      Data1: -1365906168
+      Data2: 1125555013
+      Data3: -520974950
+      Data4: 1060466072
+    Path: event:/Test
 --- !u!50 &7489215028652507376
 Rigidbody2D:
   serializedVersion: 5

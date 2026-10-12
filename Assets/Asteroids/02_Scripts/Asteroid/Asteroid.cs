@@ -33,7 +33,6 @@ public class Asteroid : MonoBehaviour, IDamageable
     [SerializeField] private Color active = Color.white;
     [SerializeField] private Color inactive = Color.gray;
 
-
     private float dirX, dirY; private Vector3 spawnAngle; //Containers for determining angle of spawned asteroid
     private float speed; private float spinVal;
 
@@ -107,6 +106,15 @@ public class Asteroid : MonoBehaviour, IDamageable
             SpawnChildren(nextSizeDown, AsteroidSize.Small);
         }
 
+        if (size != AsteroidSize.Small) // For sound effects
+        {
+            AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidSplit, this.transform.position);
+        }
+        else
+        {
+            AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidHit, this.transform.position);
+        }
+
         //Small asteroids are just destroyed
     }
 
@@ -151,6 +159,10 @@ public class Asteroid : MonoBehaviour, IDamageable
             Destroy(gameObject);
             onUpdateAsteroidCount?.Invoke(-1); //Decrement asteroid count on score manager
             onScoreIncrement?.Invoke(scoreVal);
+        }
+        else
+        {
+            AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidHit, this.transform.position);
         }
     }
 

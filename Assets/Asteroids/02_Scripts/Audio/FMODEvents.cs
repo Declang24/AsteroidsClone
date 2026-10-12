@@ -1,0 +1,21 @@
+using FMODUnity;
+using UnityEngine;
+
+public class FMODEvents : MonoBehaviour
+{
+
+    [field: Header("Asteroid SFX")]
+    [field: SerializeField] public EventReference asteroidHit { get; private set; }
+    [field: SerializeField] public EventReference asteroidSplit { get; private set; }
+
+    public static FMODEvents instance { get; private set; }
+
+    private void Awake()
+    {
+        if (instance != null)
+        {
+            Debug.LogError("Error: More than one instance of FMODEvents is present in scene");
+        }
+        instance = this;
+    }
+}

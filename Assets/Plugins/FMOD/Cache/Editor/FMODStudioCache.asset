@@ -1,5 +1,32 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-3724294638787825925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/AsteroidSplit
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/AsteroidSplit
+  Guid:
+    Data1: -284564587
+    Data2: 1297536902
+    Data3: 1894975388
+    Data4: 483035713
+  Banks:
+  - {fileID: 5968727816976228870}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 520
 --- !u!114 &-1247696044867982674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,10 +42,10 @@ MonoBehaviour:
   Path: Assets/Asteroids/07_FMod/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639272652074786085
+  lastModified: 639273799305290375
   FileSizes:
   - Name: 
-    Value: 820
+    Value: 922
   Exists: 1
 --- !u!114 &-380464981718420507
 MonoBehaviour:
@@ -47,6 +74,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-133376205322849712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/AsteroidHit
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/AsteroidHit
+  Guid:
+    Data1: -1878075513
+    Data2: 1091085720
+    Data3: 913639084
+    Data4: -2091156590
+  Banks:
+  - {fileID: 5968727816976228870}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 450
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65,16 +119,22 @@ MonoBehaviour:
   - {fileID: 5968727816976228870}
   EditorEvents:
   - {fileID: -380464981718420507}
+  - {fileID: -133376205322849712}
+  - {fileID: -3724294638787825925}
   EditorParameters: []
   MasterBanks:
   - {fileID: 3982957492129709606}
   StringsBanks:
   - {fileID: -1247696044867982674}
   cacheVersion: 131861
-  cacheTime: 639272652075954010
+  cacheTime: 639273799307871329
   SerializableEventsDict:
   - key: event:/Test
     index: 0
+  - key: event:/AsteroidHit
+    index: 1
+  - key: event:/AsteroidSplit
+    index: 2
 --- !u!114 &3982957492129709606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90,7 +150,7 @@ MonoBehaviour:
   Path: Assets/Asteroids/07_FMod/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639272652074755624
+  lastModified: 639273799305280299
   FileSizes: []
   Exists: 1
 --- !u!114 &5968727816976228870
@@ -108,6 +168,6 @@ MonoBehaviour:
   Path: Assets/Asteroids/07_FMod/Desktop/SoundEffects.bank
   Name: SoundEffects
   StudioPath: bank:/SoundEffects
-  lastModified: 639272652075954010
+  lastModified: 639273799307871329
   FileSizes: []
   Exists: 1

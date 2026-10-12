@@ -235,6 +235,13 @@ MonoBehaviour:
   size: 0
   active: {r: 1, g: 1, b: 1, a: 1}
   inactive: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  enemyDeathSound:
+    Guid:
+      Data1: -1365906168
+      Data2: 1125555013
+      Data3: -520974950
+      Data4: 1060466072
+    Path: event:/Test
 --- !u!114 &8131767034537596839
 MonoBehaviour:
   m_ObjectHideFlags: 0
