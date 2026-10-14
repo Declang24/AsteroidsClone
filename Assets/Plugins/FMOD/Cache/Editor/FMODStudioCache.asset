@@ -1,5 +1,32 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9172690418530077832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/AsteroidDeath
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/AsteroidDeath
+  Guid:
+    Data1: -761116261
+    Data2: 1130850759
+    Data3: 2074995865
+    Data4: 1713632681
+  Banks:
+  - {fileID: 5968727816976228870}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-3724294638787825925
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27,6 +54,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 520
+--- !u!114 &-3650206647299633392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerHit
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/PlayerHit
+  Guid:
+    Data1: 500007393
+    Data2: 1216044054
+    Data3: -537851459
+    Data4: 589486547
+  Banks:
+  - {fileID: 5968727816976228870}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-1247696044867982674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42,12 +96,12 @@ MonoBehaviour:
   Path: Assets/Asteroids/07_FMod/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639273799305290375
+  lastModified: 639276040164201140
   FileSizes:
   - Name: 
-    Value: 922
+    Value: 1140
   Exists: 1
---- !u!114 &-380464981718420507
+--- !u!114 &-204548406468276609
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -57,23 +111,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Test
+  m_Name: event:/AsteroidBlink
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Test
+  Path: event:/AsteroidBlink
   Guid:
-    Data1: -1365906168
-    Data2: 1125555013
-    Data3: -520974950
-    Data4: 1060466072
+    Data1: -1745705428
+    Data2: 1106257049
+    Data3: 1456417419
+    Data4: -1662272396
   Banks:
   - {fileID: 5968727816976228870}
   IsStream: 0
   Is3D: 0
-  IsOneShot: 1
+  IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
+  Length: 120
 --- !u!114 &-133376205322849712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -101,6 +155,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 450
+--- !u!114 &-14641731573379507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/AsteroidSpawn
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/AsteroidSpawn
+  Guid:
+    Data1: -234192121
+    Data2: 1246470025
+    Data3: 1544477607
+    Data4: -119388625
+  Banks:
+  - {fileID: 5968727816976228870}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118,23 +199,38 @@ MonoBehaviour:
   - {fileID: 3982957492129709606}
   - {fileID: 5968727816976228870}
   EditorEvents:
-  - {fileID: -380464981718420507}
   - {fileID: -133376205322849712}
   - {fileID: -3724294638787825925}
+  - {fileID: -14641731573379507}
+  - {fileID: -204548406468276609}
+  - {fileID: 4994814768274605657}
+  - {fileID: -9172690418530077832}
+  - {fileID: 5623610434286529051}
+  - {fileID: -3650206647299633392}
   EditorParameters: []
   MasterBanks:
   - {fileID: 3982957492129709606}
   StringsBanks:
   - {fileID: -1247696044867982674}
   cacheVersion: 131861
-  cacheTime: 639273799307871329
+  cacheTime: 639276040164902400
   SerializableEventsDict:
-  - key: event:/Test
-    index: 0
   - key: event:/AsteroidHit
-    index: 1
+    index: 0
   - key: event:/AsteroidSplit
+    index: 1
+  - key: event:/AsteroidSpawn
     index: 2
+  - key: event:/AsteroidBlink
+    index: 3
+  - key: event:/PlayerShoot
+    index: 4
+  - key: event:/AsteroidDeath
+    index: 5
+  - key: event:/PlayerHitDeath
+    index: 6
+  - key: event:/PlayerHit
+    index: 7
 --- !u!114 &3982957492129709606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,9 +246,63 @@ MonoBehaviour:
   Path: Assets/Asteroids/07_FMod/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639273799305280299
+  lastModified: 639276040164186087
   FileSizes: []
   Exists: 1
+--- !u!114 &4994814768274605657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerShoot
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/PlayerShoot
+  Guid:
+    Data1: -548810420
+    Data2: 1220365265
+    Data3: 757632400
+    Data4: -2075003151
+  Banks:
+  - {fileID: 5968727816976228870}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &5623610434286529051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/PlayerHitDeath
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/PlayerHitDeath
+  Guid:
+    Data1: 1622854255
+    Data2: 1318055959
+    Data3: -255887446
+    Data4: -795261469
+  Banks:
+  - {fileID: 5968727816976228870}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &5968727816976228870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,6 +318,6 @@ MonoBehaviour:
   Path: Assets/Asteroids/07_FMod/Desktop/SoundEffects.bank
   Name: SoundEffects
   StudioPath: bank:/SoundEffects
-  lastModified: 639273799307871329
+  lastModified: 639276040164902400
   FileSizes: []
   Exists: 1

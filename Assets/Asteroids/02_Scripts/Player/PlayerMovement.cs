@@ -97,11 +97,13 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         if (lifeCount > 0)
         {
             transform.position = Vector2.zero;
+            AudioManager.instance.PlayOneShot(FMODEvents.instance.playerHit, this.transform.position);
             StartCoroutine(HandleRespawn());
             StartCoroutine(HandleRespawnBlink());
         }
         else // 0 or less
         {
+            AudioManager.instance.PlayOneShot(FMODEvents.instance.playerHitDeath, this.transform.position);
             Destroy(gameObject);
         }
     }

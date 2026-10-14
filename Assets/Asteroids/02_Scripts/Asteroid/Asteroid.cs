@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using System.Collections;
 using UnityEditor.Rendering;
+using FMOD.Studio;
 
 public class Asteroid : MonoBehaviour, IDamageable
 {
@@ -14,7 +15,9 @@ public class Asteroid : MonoBehaviour, IDamageable
     [SerializeField] private float damageToPlayer = 10000f;
     [SerializeField] private int asteroidPieces = 2;
     [SerializeField] private float spawnGracePeriod = 1f;
-    private float blinkPeriod = 0.8f;
+    private float blinkPeriod = 0.95f;
+
+    private EventInstance asteroidBlinkSound;
 
     [Header("Score Settings")]
     [SerializeField] float scoreVal;
@@ -43,6 +46,7 @@ public class Asteroid : MonoBehaviour, IDamageable
         body = GetComponent<Rigidbody2D>();
         sprite = GetComponentInChildren<SpriteRenderer>();
         col = GetComponent<PolygonCollider2D>();
+        asteroidBlinkSound = AudioManager.instance.CreateInstance(FMODEvents.instance.asteroidBlink);
 
         speed = GetSpeed();
         spinVal = GetTorqueValue();
@@ -84,6 +88,7 @@ public class Asteroid : MonoBehaviour, IDamageable
             // Disable collider as well, when time runs out, turn sprite to white and enable collider
             StartCoroutine(HandleSpawnProperties());
             StartCoroutine(AsteroidSpawnBlink());
+            AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidSpawn, this.transform.position);
         }
     }
 
@@ -109,15 +114,12 @@ public class Asteroid : MonoBehaviour, IDamageable
         if (size != AsteroidSize.Small) // For sound effects
         {
             AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidSplit, this.transform.position);
-        }
-        else
+        } 
+        else // Small asteroids die when broken
         {
-            AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidHit, this.transform.position);
+            AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidDeath, this.transform.position);
         }
-
-        //Small asteroids are just destroyed
     }
-
 
     private void SpawnChildren(GameObject childPrefab, AsteroidSize nextSize)
     {
@@ -125,6 +127,8 @@ public class Asteroid : MonoBehaviour, IDamageable
         {
             return;
         }
+
+        AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidHit, this.transform.position);
 
         // Can edit asteroidPieces in the inspector
         for (int i = 0; i < asteroidPieces; i++)
@@ -186,6 +190,7 @@ public class Asteroid : MonoBehaviour, IDamageable
         col.enabled = false;
         sprite.color = inactive;
         yield return new WaitForSeconds(spawnGracePeriod);
+        AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidSpawn, this.transform.position);
         col.enabled = true;
         sprite.color = active;
     }
@@ -193,9 +198,17 @@ public class Asteroid : MonoBehaviour, IDamageable
 
     IEnumerator AsteroidSpawnBlink()
     {
+        PLAYBACK_STATE playbackState;
+        asteroidBlinkSound.getPlaybackState(out playbackState);
+        if (playbackState.Equals(PLAYBACK_STATE.STOPPED))
+        {
+            asteroidBlinkSound.start();
+        }
+
         InvokeRepeating("ToggleSpriteRenderer", 0, 0.05f);
         yield return new WaitForSeconds(blinkPeriod);
         CancelInvoke("ToggleSpriteRenderer");
+        asteroidBlinkSound.stop(STOP_MODE.ALLOWFADEOUT);
         if (sprite.enabled == false) //Ensure its left on
         {
             ToggleSpriteRenderer();

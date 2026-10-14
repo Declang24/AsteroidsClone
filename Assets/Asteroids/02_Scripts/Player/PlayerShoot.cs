@@ -42,6 +42,7 @@ public class PlayerShoot : MonoBehaviour
             bulletPrefab.GetComponent<Bullet>().SetParameters(bulletLifetime, bulletSpeed, bulletDamage);
             canShoot = false;
             StartCoroutine("ReloadShot");
+            AudioManager.instance.PlayOneShot(FMODEvents.instance.playerShoot, this.transform.position);
         }
     }
 

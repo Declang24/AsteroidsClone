@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{d781e2be-70a4-4fc6-9aee-b3f8de57750c}">
+		<property name="assetPath">
+			<value>AsteroidBlink1.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.19985416666666667</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{3b056502-b0d8-426c-8470-15acc2e95d20}</destination>
+		</relationship>
+	</object>
+</objects>
