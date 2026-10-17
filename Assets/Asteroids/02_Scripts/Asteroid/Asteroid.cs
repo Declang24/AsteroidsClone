@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using UnityEditor.Rendering;
 using FMOD.Studio;
+using Unity.VisualScripting;
 
 public class Asteroid : MonoBehaviour, IDamageable
 {
@@ -128,7 +129,7 @@ public class Asteroid : MonoBehaviour, IDamageable
             return;
         }
 
-        AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidHit, this.transform.position);
+        //AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidHit, this.transform.position);
 
         // Can edit asteroidPieces in the inspector
         for (int i = 0; i < asteroidPieces; i++)
@@ -166,7 +167,7 @@ public class Asteroid : MonoBehaviour, IDamageable
         }
         else
         {
-            AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidHit, this.transform.position);
+            //AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidHit, this.transform.position);
         }
     }
 
@@ -182,6 +183,14 @@ public class Asteroid : MonoBehaviour, IDamageable
             }
         }
     }
+
+    //private void OnCollisionEnter2D(Collision2D collision)
+    //{
+    //    if (collision.gameObject.CompareTag("Asteroid"))
+    //    { 
+    //        AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidBump, this.transform.position); 
+    //    }      
+    //}
 
     // Coroutines
 

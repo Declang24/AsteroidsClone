@@ -1989,6 +1989,10 @@ PrefabInstance:
       value: event:/PlayerShoot
       objectReference: {fileID: 0}
     - target: {fileID: 1255996526655673351, guid: 416fcf649b783dc4abe9a861dc957fee, type: 3}
+      propertyPath: <asteroidBump>k__BackingField.Path
+      value: event:/AsteroidBump
+      objectReference: {fileID: 0}
+    - target: {fileID: 1255996526655673351, guid: 416fcf649b783dc4abe9a861dc957fee, type: 3}
       propertyPath: <asteroidBlink>k__BackingField.Path
       value: event:/AsteroidBlink
       objectReference: {fileID: 0}
@@ -2055,6 +2059,22 @@ PrefabInstance:
     - target: {fileID: 1255996526655673351, guid: 416fcf649b783dc4abe9a861dc957fee, type: 3}
       propertyPath: <playerShoot>k__BackingField.Guid.Data4
       value: -2075003151
+      objectReference: {fileID: 0}
+    - target: {fileID: 1255996526655673351, guid: 416fcf649b783dc4abe9a861dc957fee, type: 3}
+      propertyPath: <asteroidBump>k__BackingField.Guid.Data1
+      value: -176804821
+      objectReference: {fileID: 0}
+    - target: {fileID: 1255996526655673351, guid: 416fcf649b783dc4abe9a861dc957fee, type: 3}
+      propertyPath: <asteroidBump>k__BackingField.Guid.Data2
+      value: 1328243863
+      objectReference: {fileID: 0}
+    - target: {fileID: 1255996526655673351, guid: 416fcf649b783dc4abe9a861dc957fee, type: 3}
+      propertyPath: <asteroidBump>k__BackingField.Guid.Data3
+      value: -277990241
+      objectReference: {fileID: 0}
+    - target: {fileID: 1255996526655673351, guid: 416fcf649b783dc4abe9a861dc957fee, type: 3}
+      propertyPath: <asteroidBump>k__BackingField.Guid.Data4
+      value: -1090498119
       objectReference: {fileID: 0}
     - target: {fileID: 1255996526655673351, guid: 416fcf649b783dc4abe9a861dc957fee, type: 3}
       propertyPath: <asteroidBlink>k__BackingField.Guid.Data1

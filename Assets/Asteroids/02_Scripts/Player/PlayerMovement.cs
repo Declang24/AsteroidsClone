@@ -6,6 +6,8 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 {
     [Header("Primary Stats")]
     [SerializeField] private int lifeCount = 3;
+    private int oLifeCount; // Original number for checking against
+
     public float maxSpeed = 80f;
     public float accelRate = 10f; // MoveTowards Step
     public float decelRate = 20f; // MoveTowards Step
@@ -37,6 +39,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         input = GetComponent<PlayerInput>();
         playerCol = GetComponent<BoxCollider2D>();
 
+        oLifeCount = lifeCount;
         HandlePlayerSpawn(); // Just for spawning
     }
 
@@ -96,8 +99,11 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     {
         if (lifeCount > 0)
         {
+            if (lifeCount != oLifeCount) // Prevent starting playerHit sfx with scene re/start
+            {
+                AudioManager.instance.PlayOneShot(FMODEvents.instance.playerHit, this.transform.position);
+            }
             transform.position = Vector2.zero;
-            AudioManager.instance.PlayOneShot(FMODEvents.instance.playerHit, this.transform.position);
             StartCoroutine(HandleRespawn());
             StartCoroutine(HandleRespawnBlink());
         }

@@ -16,6 +16,8 @@ public class FMODEvents : MonoBehaviour
     [field: SerializeField] public EventReference asteroidSpawn { get; private set; }
     [field: SerializeField] public EventReference asteroidDeath { get; private set; }
 
+    [field: SerializeField] public EventReference asteroidBump { get; private set; }
+
     public static FMODEvents instance { get; private set; }
 
     private void Awake()
