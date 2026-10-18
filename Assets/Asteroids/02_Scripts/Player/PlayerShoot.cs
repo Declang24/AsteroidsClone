@@ -33,6 +33,11 @@ public class PlayerShoot : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        PauseMenu.playerShootToggle += ToggleCanShoot;
+    }
+
     void Fire()
     {
         if(canShoot)
@@ -44,6 +49,11 @@ public class PlayerShoot : MonoBehaviour
             StartCoroutine("ReloadShot");
             AudioManager.instance.PlayOneShot(FMODEvents.instance.playerShoot, this.transform.position);
         }
+    }
+
+    private void ToggleCanShoot()
+    {
+        canShoot = !canShoot;
     }
 
     IEnumerator ReloadShot()

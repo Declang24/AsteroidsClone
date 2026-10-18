@@ -16,6 +16,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 
     private Vector2 moveInput;
     private Vector2 mousePos;
+    private bool canLook;
     private Vector2 screenBoundary;
 
     private float objWidth;
@@ -39,6 +40,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         input = GetComponent<PlayerInput>();
         playerCol = GetComponent<BoxCollider2D>();
 
+        canLook = true;
         oLifeCount = lifeCount;
         HandlePlayerSpawn(); // Just for spawning
     }
@@ -53,6 +55,16 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         transform.Translate(currentVelocity * Time.deltaTime, Space.World);
         //CalculateBounds();
         LookAtMouse();   
+    }
+
+    private void OnEnable()
+    {
+        PauseMenu.playerRotToggle += TogglePlayerRotation;
+    }
+
+    private void OnDisable()
+    {
+        PauseMenu.playerRotToggle -= TogglePlayerRotation;
     }
 
     private Vector2 DetermineVelocity()
@@ -81,8 +93,11 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     // LookAtMouse - Apply target vector calculation to object rotation
     void LookAtMouse()
     {
-        float rot_z = GetTargetVector();
-        spriteObj.transform.rotation = Quaternion.Euler(0f, 0f, rot_z - 90);
+        if (canLook) // For pause menu functionality
+        {
+            float rot_z = GetTargetVector();
+            spriteObj.transform.rotation = Quaternion.Euler(0f, 0f, rot_z - 90);
+        }
     }
 
     // GetTargetVector - Retrieve vector from mouse pos to target, calculate rotation and return value
@@ -124,6 +139,13 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         }
     }
 
+    // Toggle rotation for pause menu
+
+    private void TogglePlayerRotation()
+    {
+        canLook = !canLook;
+    }
+
     //////////////////////
     //Interface methods///
     //////////////////////
@@ -147,10 +169,10 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     
     IEnumerator HandleRespawn()
     {
-        Debug.Log($"Player respawned, collider disabled for {invulnTime} seconds");
+        //Debug.Log($"Player respawned, collider disabled for {invulnTime} seconds");
         playerCol.enabled = false;
         yield return new WaitForSeconds(invulnTime);
-        Debug.Log("Player collider enabled again");
+        //Debug.Log("Player collider enabled again");
         playerCol.enabled = true;
     }
 
