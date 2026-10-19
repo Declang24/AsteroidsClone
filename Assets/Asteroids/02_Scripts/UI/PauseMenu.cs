@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using FMODUnity;
 
 public class PauseMenu : MonoBehaviour
 {
@@ -14,11 +15,6 @@ public class PauseMenu : MonoBehaviour
     void Awake()
     {
         input = FindFirstObjectByType<GlobalInput>();
-
-        if (input != null)
-        {
-            Debug.Log($"Found global input: {input.name}");
-        }
     }
 
     private void OnEnable()
@@ -33,11 +29,13 @@ public class PauseMenu : MonoBehaviour
         if (paused)
         {
             pauseMenu.SetActive(true);
+            RuntimeManager.PauseAllEvents(true);
             Time.timeScale = 0f;
         }
         else
         {
             pauseMenu.SetActive(false);
+            RuntimeManager.PauseAllEvents(false);
             Time.timeScale = 1f;
         }
 
