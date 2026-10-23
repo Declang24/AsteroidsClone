@@ -214,7 +214,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -1247696044867982674}
   cacheVersion: 131861
-  cacheTime: 639277985323396445
+  cacheTime: 639283945757508776
   SerializableEventsDict:
   - key: event:/AsteroidHit
     index: 0
@@ -348,6 +348,6 @@ MonoBehaviour:
   Path: Assets/Asteroids/07_FMod/Desktop/SoundEffects.bank
   Name: SoundEffects
   StudioPath: bank:/SoundEffects
-  lastModified: 639277985323396445
+  lastModified: 639283945757508776
   FileSizes: []
   Exists: 1

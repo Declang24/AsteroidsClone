@@ -47,6 +47,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   cursorSprite: {fileID: 2800000, guid: f298cdd4595a34d4c99edf1a5449811a, type: 3}
+  spawnDelayCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  busPath: bus:/
 --- !u!114 &1196264270202091070
 MonoBehaviour:
   m_ObjectHideFlags: 0

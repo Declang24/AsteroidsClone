@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using FMODUnity;
 
 public class GameManager : MonoBehaviour
 {
@@ -10,22 +11,47 @@ public class GameManager : MonoBehaviour
     private GlobalInput input;
     private Vector2 hotspot = new Vector2(16, 16);
 
+    [SerializeField] private string busPath = "";
+    private FMOD.Studio.Bus masterBus;
+
+    private bool canRestart;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         Cursor.SetCursor(cursorSprite, hotspot, cursorMode);
         //Cursor.lockState = CursorLockMode.Confined;
         input = FindFirstObjectByType<GlobalInput>();
+        canRestart = true;
+
+        if (busPath != "")
+        {
+            masterBus = RuntimeManager.GetBus(busPath);
+        }
     }
 
     private void OnEnable()
     {
         input.ResetPressed += ResetGame;
+        input.PausePressed += DetermineRestartApplicability;
     }
 
     void ResetGame()
     {
-        Debug.Log("Resetting Scene...");
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        if(canRestart)
+        {
+            Debug.Log("Resetting Scene...");
+            masterBus.stopAllEvents(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+        else
+        {
+            Debug.Log("Cannot restart, player in pause mode");
+        }
+    }
+
+    void DetermineRestartApplicability()
+    {
+        canRestart = !canRestart;
     }
 }
