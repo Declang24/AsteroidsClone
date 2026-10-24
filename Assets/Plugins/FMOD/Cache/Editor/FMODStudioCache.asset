@@ -96,10 +96,10 @@ MonoBehaviour:
   Path: Assets/Asteroids/07_FMod/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639277926971479563
+  lastModified: 639284303691093965
   FileSizes:
   - Name: 
-    Value: 1186
+    Value: 1224
   Exists: 1
 --- !u!114 &-204548406468276609
 MonoBehaviour:
@@ -208,13 +208,14 @@ MonoBehaviour:
   - {fileID: 5623610434286529051}
   - {fileID: -3650206647299633392}
   - {fileID: 3253938920366070786}
+  - {fileID: 8060667523651048905}
   EditorParameters: []
   MasterBanks:
   - {fileID: 3982957492129709606}
   StringsBanks:
   - {fileID: -1247696044867982674}
   cacheVersion: 131861
-  cacheTime: 639283945757508776
+  cacheTime: 639284308691210445
   SerializableEventsDict:
   - key: event:/AsteroidHit
     index: 0
@@ -234,6 +235,8 @@ MonoBehaviour:
     index: 7
   - key: event:/AsteroidBump
     index: 8
+  - key: event:/UIClick
+    index: 9
 --- !u!114 &3253938920366070786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,7 +279,7 @@ MonoBehaviour:
   Path: Assets/Asteroids/07_FMod/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639277926971469891
+  lastModified: 639284303691073880
   FileSizes: []
   Exists: 1
 --- !u!114 &4994814768274605657
@@ -348,6 +351,33 @@ MonoBehaviour:
   Path: Assets/Asteroids/07_FMod/Desktop/SoundEffects.bank
   Name: SoundEffects
   StudioPath: bank:/SoundEffects
-  lastModified: 639283945757508776
+  lastModified: 639284308691210445
   FileSizes: []
   Exists: 1
+--- !u!114 &8060667523651048905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UIClick
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/UIClick
+  Guid:
+    Data1: 1632818181
+    Data2: 1303376081
+    Data3: 1103008957
+    Data4: 1155528276
+  Banks:
+  - {fileID: 5968727816976228870}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0

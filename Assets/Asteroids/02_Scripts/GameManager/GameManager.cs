@@ -54,4 +54,9 @@ public class GameManager : MonoBehaviour
     {
         canRestart = !canRestart;
     }
+
+    public void PlayUISelection()
+    {
+        AudioManager.instance.PlayOneShot(FMODEvents.instance.UIClick, transform.position);
+    }
 }
