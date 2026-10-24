@@ -3,9 +3,11 @@ using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
+    [SerializeField] private int levelToSwitchTo = 0;
+
     public void ChangeLevelPlay()
     {
-        SceneManager.LoadScene("Main");
+        SceneManager.LoadScene(levelToSwitchTo);
     }
 
     public void QuitGame()
