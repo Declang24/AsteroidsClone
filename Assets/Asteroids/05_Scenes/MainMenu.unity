@@ -1533,10 +1533,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelManager
       objectReference: {fileID: 0}
-    - target: {fileID: 7798358808492333295, guid: 94db0d35f0fed2d4a8ead09e43df7891, type: 3}
-      propertyPath: levelToSwitchTo
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7830638067333125620, guid: 94db0d35f0fed2d4a8ead09e43df7891, type: 3}
       propertyPath: m_LocalPosition.x
       value: 463.03033

@@ -1,7 +1,5 @@
 using UnityEngine;
 using TMPro;
-using System;
-using UnityEngine.SceneManagement;
 
 public class ScoreManager : MonoBehaviour
 {
@@ -10,8 +8,6 @@ public class ScoreManager : MonoBehaviour
     private float scoreValue = 0;
 
     private float asteroidCount = 0;
-
-    public static event Action<float> onGameEndScore;
 
     private void OnEnable()
     {
@@ -40,8 +36,7 @@ public class ScoreManager : MonoBehaviour
     {
         if (livesIn == 0)
         {
-            onGameEndScore?.Invoke(scoreValue);
-            SceneManager.LoadScene(2);
+            statusText.text = "You died! Press R to restart...";
         }
         else
         {
