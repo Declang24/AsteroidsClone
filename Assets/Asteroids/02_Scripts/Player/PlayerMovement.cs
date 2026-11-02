@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System;
 using System.Collections;
 
@@ -125,7 +126,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         else // 0 or less
         {
             AudioManager.instance.PlayOneShot(FMODEvents.instance.playerHitDeath, this.transform.position);
-            Destroy(gameObject);
+            SceneManager.LoadScene(2); // On death, change scene to results scene
         }
     }
 

@@ -3,9 +3,9 @@ using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
-    public void ChangeLevelPlay()
+    public void ChangeLevelPlay(int levelIn)
     {
-        SceneManager.LoadScene("Main");
+        SceneManager.LoadScene(levelIn);
     }
 
     public void QuitGame()

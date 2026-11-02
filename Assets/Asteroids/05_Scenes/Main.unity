@@ -2945,6 +2945,10 @@ PrefabInstance:
       value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 7625697278803439759, guid: 843d4d8c039f4e942bcc7f234b9f6ff5, type: 3}
+      propertyPath: scoreSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ab7ef0d39462aa4cacff72a8e041046, type: 2}
+    - target: {fileID: 7625697278803439759, guid: 843d4d8c039f4e942bcc7f234b9f6ff5, type: 3}
       propertyPath: scoreText
       value: 
       objectReference: {fileID: 164199690}

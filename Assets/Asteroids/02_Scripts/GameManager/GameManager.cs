@@ -7,13 +7,13 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private Texture2D cursorSprite;
     [SerializeField] private AnimationCurve spawnDelayCurve; /// TBA
+    [SerializeField] private FloatSO scoreSO;
     private CursorMode cursorMode = CursorMode.Auto;
     private GlobalInput input;
     private Vector2 hotspot = new Vector2(16, 16);
 
     [SerializeField] private string busPath = "";
     private FMOD.Studio.Bus masterBus;
-
     private bool canRestart;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

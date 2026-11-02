@@ -5,7 +5,7 @@ public class ScoreManager : MonoBehaviour
 {
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private TMP_Text statusText;
-    private float scoreValue = 0;
+    [SerializeField] private FloatSO scoreSO;
 
     private float asteroidCount = 0;
 
@@ -18,8 +18,8 @@ public class ScoreManager : MonoBehaviour
 
     private void IncrementScore(float scoreIn)
     {
-        scoreValue += scoreIn;
-        scoreText.text = "Score:\t" + scoreValue.ToString();
+        scoreSO.IncrementFloat(scoreIn);
+        scoreText.text = "Score:\t" + scoreSO.Value;
     }
 
     private void TrackAsteroids(float asteroidsIn) //Use minus signs to denote asteroid decrement
