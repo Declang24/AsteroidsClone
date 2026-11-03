@@ -1062,6 +1062,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pauseMenu: {fileID: 208455572}
+  plShoot: {fileID: 1313466047442491573}
   paused: 0
 --- !u!1 &1409686088
 GameObject:
@@ -2006,6 +2007,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1299324123}
   m_SourcePrefab: {fileID: 100100000, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
+--- !u!114 &1313466047442491573 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3198807315341605680, guid: 6053cff0bf6a5a34dbcf339fa667ec99, type: 3}
+  m_PrefabInstance: {fileID: 1313466047442491572}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1299324110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0960a7c4a089e1347a7b47775f8a7d12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShoot
 --- !u!1001 &1585846741269971931
 PrefabInstance:
   m_ObjectHideFlags: 0

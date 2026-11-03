@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,7 +11,10 @@ public class LevelManager : MonoBehaviour
 
     public void QuitGame()
     {
-        Application.Quit();
-        Debug.Log("Quit message");
+        if (Application.platform != RuntimePlatform.WebGLPlayer) // Project is only currently built for web and desktop
+        {
+            Application.Quit();
+        }
+        //Debug.Log("Quit message");
     }
 }

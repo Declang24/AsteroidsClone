@@ -16,7 +16,7 @@ public class PlayerShoot : MonoBehaviour
 
     private PlayerInput input;
     public float fireRate = 1.0f;
-    bool canShoot = true;
+    public bool canShoot = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -40,7 +40,7 @@ public class PlayerShoot : MonoBehaviour
 
     void Fire()
     {
-        if(canShoot)
+        if (canShoot && Time.timeScale != 0f) // Can shoot AND game is not paused
         {
             shootAngle = pm.GetTargetVector();
             GameObject bulletPrefab = Instantiate(bulletGO, firePoint. position,Quaternion.Euler(new Vector3(0, 0, shootAngle - 90)), bulletContainer.transform);
@@ -51,7 +51,7 @@ public class PlayerShoot : MonoBehaviour
         }
     }
 
-    private void ToggleCanShoot()
+    public void ToggleCanShoot()
     {
         canShoot = !canShoot;
     }
