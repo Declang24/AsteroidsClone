@@ -1,9 +1,7 @@
 using UnityEngine;
 using System;
 using System.Collections;
-using UnityEditor.Rendering;
 using FMOD.Studio;
-using Unity.VisualScripting;
 
 public class Asteroid : MonoBehaviour, IDamageable
 {
@@ -183,14 +181,6 @@ public class Asteroid : MonoBehaviour, IDamageable
             }
         }
     }
-
-    //private void OnCollisionEnter2D(Collision2D collision)
-    //{
-    //    if (collision.gameObject.CompareTag("Asteroid"))
-    //    { 
-    //        AudioManager.instance.PlayOneShot(FMODEvents.instance.asteroidBump, this.transform.position); 
-    //    }      
-    //}
 
     // Coroutines
 

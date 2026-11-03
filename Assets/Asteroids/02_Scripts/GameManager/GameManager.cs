@@ -40,10 +40,17 @@ public class GameManager : MonoBehaviour
     {
         if(canRestart)
         {
-            Debug.Log("Resetting Scene...");
-            scoreSO.ResetFloat();
-            masterBus.stopAllEvents(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            if (SceneManager.GetActiveScene().buildIndex == 1)
+            {
+                Debug.Log("Resetting Scene...");
+                scoreSO.ResetFloat();
+                masterBus.stopAllEvents(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            }
+            else
+            {
+                Debug.Log("Cannot restart scene, wrong scene index");
+            }
         }
         else
         {
