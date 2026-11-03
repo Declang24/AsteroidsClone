@@ -1792,6 +1792,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
+      propertyPath: scoreSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ab7ef0d39462aa4cacff72a8e041046, type: 2}
+    - target: {fileID: 2501466754303131297, guid: 98fe58c8a6cf102489c74d5d60c4d861, type: 3}
       propertyPath: spawnDelayCurve.m_Curve.Array.size
       value: 2
       objectReference: {fileID: 0}

@@ -16,6 +16,13 @@ public class ScoreManager : MonoBehaviour
         PlayerMovement.onPlayerDeath += UpdatePlayerStatus;
     }
 
+    private void OnDisable() // Need this to avoid duplicate event/method subscriptions
+    {
+        Asteroid.onScoreIncrement -= IncrementScore;
+        Asteroid.onUpdateAsteroidCount -= TrackAsteroids;
+        PlayerMovement.onPlayerDeath -= UpdatePlayerStatus;
+    }
+
     private void IncrementScore(float scoreIn)
     {
         scoreSO.IncrementFloat(scoreIn);

@@ -41,6 +41,7 @@ public class GameManager : MonoBehaviour
         if(canRestart)
         {
             Debug.Log("Resetting Scene...");
+            scoreSO.ResetFloat();
             masterBus.stopAllEvents(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
