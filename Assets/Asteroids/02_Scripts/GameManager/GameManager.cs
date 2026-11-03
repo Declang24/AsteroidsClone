@@ -34,6 +34,7 @@ public class GameManager : MonoBehaviour
     {
         input.ResetPressed += ResetGame;
         input.PausePressed += DetermineRestartApplicability;
+        PlayerMovement.onPlayerDeath += EndAudio;
     }
 
     void ResetGame()
@@ -55,6 +56,14 @@ public class GameManager : MonoBehaviour
         else
         {
             Debug.Log("Cannot restart, player in pause mode");
+        }
+    }
+
+    void EndAudio(int livesIn)
+    {
+        if (livesIn == 0)
+        {
+            masterBus.stopAllEvents(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         }
     }
 
