@@ -32,7 +32,7 @@ public class GameManager : MonoBehaviour
 
     private void OnEnable()
     {
-        input.ResetPressed += ResetGame;
+        //input.ResetPressed += ResetGame;
         input.PausePressed += DetermineRestartApplicability;
         PlayerMovement.onPlayerDeath += EndAudio;
     }

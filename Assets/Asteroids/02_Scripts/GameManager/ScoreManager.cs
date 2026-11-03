@@ -43,7 +43,7 @@ public class ScoreManager : MonoBehaviour
     {
         if (livesIn == 0)
         {
-            statusText.text = "You died! Press R to restart...";
+            statusText.text = "You died!";
         }
         else
         {
