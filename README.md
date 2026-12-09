@@ -23,7 +23,7 @@
 <h3> Tools/Software Used</h3>
 
 <ul>
-  <li>Programming - Unity Engine 6.3</li>
+  <li>Programming - Unity Engine 6.3, Microsoft Visual studio</li>
   <li>Art assets - Clip Studio Paint</li>
   <li>Sound design - Audacity</li>
   <li>Sound implementation - FMOD audio engine</li>
